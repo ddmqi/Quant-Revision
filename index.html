@@ -1104,7 +1104,7 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 <tr>
 <td>Capital Market Line</td>
 <td>$\mu_P = r_f + \text{SR}^* \cdot \sigma_P$</td>
-<td><code>=Taux_Sans_Risque + Sharpe_optimal * Ecartype_i</code></td>
+<td><code>=Taux_Sans_Risque + Sharpe_optimal * Ecartype_Portefeuille</code></td>
 </tr>
 </table>
 </div>
@@ -1170,7 +1170,7 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 <tr><td>Rendement portefeuille</td><td>$\mu_P=w^\top\mu$</td><td>Somme pondérée des rendements</td><td><code>=SOMMEPROD(w;mu)</code></td></tr>
 <tr><td>Volatilité portefeuille</td><td>$\sigma_P=\sqrt{w^\top\Sigma w}$</td><td>Risque total du portefeuille</td><td><code>{=RACINE(PRODUITMAT(PRODUITMAT(TRANSPOSE(w);Σ);w))}</code></td></tr>
 <tr><td>Sharpe</td><td>$SR=(\mu_P-r_f)/\sigma_P$</td><td>Rendement excédentaire par unité de risque</td><td><code>=(Rendement_portefeuille - Taux_Sans_Risque)/Ecartype_portefeuille</code></td></tr>
-<tr><td>Tobin / CML</td><td>$\mu=r_f+SR^*\sigma$</td><td>Droite avec actif sans risque</td><td><code>=rf+Sharpe_optimal*sigma_cible</code></td></tr>
+<tr><td>Tobin / CML</td><td>$\mu=r_f+SR^*\sigma$</td><td>Droite avec actif sans risque</td><td><code>=Taux_Sans_Risque + Sharpe_optimal * Ecartype_i</code></td></tr>
 <tr><td>Bêta</td><td>$\beta_i=Cov(r_i,r_M)/Var(r_M)$</td><td>Sensibilité au marché</td><td><code>=COVARIANCE.STANDARD(r_M;r_i)/ECARTYPE(r_M)^2</code><br/><code>{=PENTE(r_i;r_M)}</code></td></tr>
 <tr><td>Régression CAPM</td><td>$r_i=\alpha+\beta r_M+\varepsilon$</td><td>Régression actif sur marché</td><td><code>{=DROITEREG(r_i;r_M;VRAI;VRAI)}</code></td></tr>
 </table>
