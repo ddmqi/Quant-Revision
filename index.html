@@ -1121,13 +1121,13 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 </tr>
 <tr>
 <td>Bêta (formule)</td>
-<td>$\beta_i = \text{Cov}(r_i,r_M)/\text{Var}(r_M)$</td>
-<td><code>=COVARIANCE.STANDARD(r_M;r_i)/ECARTYPE(r_M)^2</code><br/><code>{=PENTE(r_i;r_M)}</code></td>
+<td>$\beta_i = \text{Cov}(r_1,r_2)/\text{Var}(r_1)$</td>
+<td><code>=COVARIANCE.STANDARD(r_1;r_2)/ECARTYPE(r_1)^2</code><br/><code>{=PENTE(r_2;r_1)}</code></td>
 </tr>
 <tr>
 <td>Bêta (régression)</td>
 <td>$\hat{\beta}$ et $\hat{\alpha}$ via régression OLS</td>
-<td><code>{=DROITEREG(r_i;r_M;VRAI;VRAI)}</code></td>
+<td><code>{=DROITEREG(r_2;r_1;FAUX)}</code></td>
 </tr>
 <tr>
 <td>Alpha de Jensen</td>
