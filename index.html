@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SQGA — Formules &amp; Excel</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg: #0b0f1a;
+  --bg2: #111827;
+  --bg3: #1a2234;
+  --border: #1e2d45;
+  --accent: #3b82f6;
+  --accent2: #60a5fa;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --mono: 'DM Mono', monospace;
+  --sans: 'Sora', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(11,15,26,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; gap: 2rem;
+  height: 56px;
+}
+
+.logo {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--accent2);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex; gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  background: none; border: none;
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 600;
+  color: var(--text3); cursor: pointer;
+  padding: 6px 14px; border-radius: 6px;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  transition: all 0.15s; white-space: nowrap;
+}
+.nav-btn:hover { color: var(--text2); background: var(--bg3); }
+.nav-btn.active { color: var(--accent2); background: rgba(59,130,246,0.12); }
+
+/* ─── LAYOUT ─── */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 6rem;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ─── SECTION TITLE ─── */
+.section-header {
+  display: flex; align-items: baseline; gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-header h2 {
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--text);
+}
+.section-header .badge {
+  font-family: var(--mono); font-size: 0.7rem;
+  padding: 3px 10px; border-radius: 100px;
+  background: rgba(59,130,246,0.15);
+  color: var(--accent2);
+  border: 1px solid rgba(59,130,246,0.25);
+}
+
+/* ─── CARD GRID ─── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover {
+  border-color: rgba(59,130,246,0.35);
+  transform: translateY(-2px);
+}
+
+.card-head {
+  padding: 14px 20px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-head h3 {
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--text2); letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.card-tag {
+  font-family: var(--mono); font-size: 0.65rem;
+  padding: 2px 8px; border-radius: 4px;
+  background: rgba(16,185,129,0.1);
+  color: var(--green); border: 1px solid rgba(16,185,129,0.2);
+}
+
+.card-body { padding: 18px 20px; }
+
+/* ─── FORMULA BLOCK ─── */
+.formula-block {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+.formula-label {
+  font-family: var(--mono); font-size: 0.7rem;
+  color: var(--text3); margin-bottom: 8px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* ─── EXCEL BLOCK ─── */
+.excel-block {
+  background: #0d1a14;
+  border: 1px solid #1a3a26;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+}
+.excel-label {
+  font-family: var(--mono); font-size: 0.65rem;
+  color: #4ade80; margin-bottom: 6px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 6px;
+}
+.excel-label::before {
+  content: '⊞';
+  font-size: 0.8rem;
+}
+.excel-code {
+  font-family: var(--mono); font-size: 0.78rem;
+  color: #86efac; line-height: 1.8;
+  white-space: pre-wrap; word-break: break-all;
+}
+.excel-code .fn { color: #60a5fa; }
+.excel-code .ref { color: #fbbf24; }
+.excel-code .op { color: #c084fc; }
+.excel-code .num { color: #f87171; }
+.excel-code .str { color: #34d399; }
+
+/* ─── NOTE ─── */
+.note {
+  background: rgba(245,158,11,0.08);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 0.82rem; color: #fcd34d;
+}
+
+.note-blue {
+  background: rgba(59,130,246,0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 0.82rem; color: var(--accent2);
+}
+
+/* ─── TABLE ─── */
+.ref-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.82rem; margin: 10px 0;
+}
+.ref-table th {
+  text-align: left; padding: 8px 12px;
+  background: var(--bg3); color: var(--text3);
+  font-family: var(--mono); font-size: 0.7rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.ref-table td {
+  padding: 8px 12px; border-bottom: 1px solid #1a2234;
+  color: var(--text2);
+  vertical-align: top;
+}
+.ref-table tr:hover td { background: rgba(30,45,69,0.4); }
+.ref-table td:first-child { font-family: var(--mono); color: var(--accent2); }
+.ref-table td code {
+  font-family: var(--mono); font-size: 0.76rem;
+  background: var(--bg3); padding: 1px 6px; border-radius: 3px;
+  color: #86efac;
+}
+
+/* ─── FULL WIDTH CARD ─── */
+.card-full {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.2s;
+}
+.card-full:hover { border-color: rgba(59,130,246,0.3); }
+.card-full .card-head { padding: 14px 24px 10px; }
+.card-full .card-body { padding: 20px 24px; }
+
+/* ─── DIVIDER ─── */
+.divider {
+  font-family: var(--mono); font-size: 0.7rem;
+  color: var(--text3); letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 12px;
+  margin: 1.5rem 0 1rem;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ─── SUMMARY TABLE ─── */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem; margin-bottom: 2rem;
+}
+.summary-item {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+}
+.summary-item .si-label {
+  font-family: var(--mono); font-size: 0.68rem;
+  color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.summary-item .si-val {
+  font-size: 0.88rem; color: var(--text2);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ─── KaTeX OVERRIDES ─── */
+.katex { font-size: 1em !important; color: var(--text); }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+p { color: var(--text2); font-size: 0.88rem; margin: 6px 0; }
+
+/* ─── TOOLTIP ─── */
+abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
+
+/* ─── ANNEX TABLE ─── */
+.annex { 
+  margin-top: 0.5rem;
+  background: rgba(59,130,246,0.04);
+  border: 1px solid rgba(59,130,246,0.15);
+  border-radius: 8px; padding: 12px 16px;
+}
+.annex-title {
+  font-family: var(--mono); font-size: 0.68rem; color: var(--accent2);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SQGA // Exam Prep</div>
+<nav>
+<button class="nav-btn active" onclick="showSection('ex1')">Ex1 · Actifs</button>
+<button class="nav-btn" onclick="showSection('ex2')">Ex2 · Portefeuilles</button>
+<button class="nav-btn" onclick="showSection('ex3')">Ex3 · Cov &amp; Vol</button>
+<button class="nav-btn" onclick="showSection('ex4')">Ex4 · Optimisation</button>
+<button class="nav-btn" onclick="showSection('ex5')">Ex5 · CAPM</button>
+<button class="nav-btn" onclick="showSection('ex6')">Ex6 · Facteurs</button>
+<button class="nav-btn" onclick="showSection('all')">Vue d'ensemble</button>
+</nav>
+</header>
+<main>
+<!-- ══════════════════════════════════════════════════════
+     EX1 — MODÉLISATION D'ACTSI
+══════════════════════════════════════════════════════ -->
+<div class="section active" id="ex1">
+<div class="section-header">
+<h2>Exercice 1 — Modélisation d'Actif</h2>
+<span class="badge">CAC40 · Rendements · Loi Normale</span>
+</div>
+<div class="card-grid">
+<div class="card">
+<div class="card-head"><h3>Rendement Simple (Discret)</h3><span class="card-tag">Slide 14</span></div>
+<div class="card-body">
+<p>Variation relative d'un prix entre deux périodes.</p>
+<div class="formula-block">
+<div class="formula-label">Formule (1) — Estimateur simple</div>
+          $$r_t = \frac{P_t - P_{t-1}}{P_{t-1}} = \frac{P_t}{P_{t-1}} - 1$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Rendement journalier / mensuel</div>
+<div class="excel-code">=<span class="fn">B3</span>/<span class="fn">B2</span>-1</div>
+</div>
+<div class="note">Utilisé pour les rendements journaliers et mensuels dans les séries temporelles.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Moyenne Arithmétique (estimateur 1)</h3><span class="card-tag">Slide 14</span></div>
+<div class="card-body">
+<p>Espérance empirique sur $T$ observations.</p>
+<div class="formula-block">
+<div class="formula-label">Formule</div>
+          $$\hat{\mu}^{(1)} = \frac{1}{T} \sum_{t=1}^{T} r_t$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Moyenne mensuelle (1)</div>
+<div class="excel-code">=<span class="fn">MOYENNE</span>(<span class="ref">C3:C384</span>)
+<span style="color:#64748b">// Ou via formule matricielle :</span>
+{=<span class="fn">MOYENNE</span>(<span class="ref">C3:C384</span>)}</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Rendement Composé (estimateur 2)</h3><span class="card-tag">Slide 16</span></div>
+<div class="card-body">
+<p>Rendement moyen géométrique, plus adapté pour l'annualisation sur longues séries.</p>
+<div class="formula-block">
+<div class="formula-label">Formule (2) — Estimateur composé</div>
+          $$\hat{\mu}^{(2)} = \left(\frac{P_T}{P_0}\right)^{1/T} - 1$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Moyenne mensuelle (2)</div>
+<div class="excel-code">=(<span class="ref">B384</span>/<span class="ref">B2</span>)^(<span class="num">1</span>/<span class="fn">NB</span>(<span class="ref">B2:B384</span>))-<span class="num">1</span></div>
+</div>
+<div class="note">T = NB(B2:B384) = nombre d'observations de prix (pas de rendements)</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Écart-Type (Volatilité)</h3><span class="card-tag">Slide 15</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Variance &amp; écart-type</div>
+          $$\hat{\sigma}^2 = \frac{1}{T-1}\sum_{t=1}^{T}(r_t - \hat{\mu})^2 \qquad \hat{\sigma} = \sqrt{\hat{\sigma}^2}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Écart-type mensuel (ECARTYPE = non biaisé)</div>
+<div class="excel-code">=<span class="fn">ECARTYPE</span>(<span class="ref">C3:C384</span>)</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Annualisation</h3><span class="card-tag">Scaling</span></div>
+<div class="card-body">
+<p>On passe du mensuel à l'annuel en utilisant la racine carrée du temps pour la volatilité.</p>
+<div class="formula-block">
+<div class="formula-label">Annualisation (données mensuelles → annuelles)</div>
+          $$\mu_{\text{ann}}^{(1)} = 12 \times \mu_{\text{mensuel}} \qquad \sigma_{\text{ann}} = \sqrt{12} \times \sigma_{\text{mensuel}}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Annualisation</div>
+<div class="excel-code"><span style="color:#64748b">// Moyenne annuelle (1)</span>
+=<span class="num">12</span>*<span class="ref">F3</span>
+<span style="color:#64748b">// Moyenne annuelle (2)</span>
+=(<span class="ref">B384</span>/<span class="ref">B2</span>)^(<span class="num">12</span>/<span class="fn">NB</span>(<span class="ref">B2:B384</span>))-<span class="num">1</span>
+<span style="color:#64748b">// Écart-type annuel</span>
+=<span class="fn">RACINE</span>(<span class="num">12</span>)*<span class="ref">F5</span></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Loi Normale — Probabilités</h3><span class="card-tag">LOI.NORMALE</span></div>
+<div class="card-body">
+<p>Probabilité que $r \leq x$ sous hypothèse gaussienne.</p>
+<div class="formula-block">
+<div class="formula-label">Densité et CDF normale</div>
+          $$r \sim \mathcal{N}(\mu, \sigma^2) \quad \Rightarrow \quad P(r \leq x) = \Phi\!\left(\frac{x - \mu}{\sigma}\right)$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — P(r &lt; -7%) sous loi normale</div>
+<div class="excel-code">=<span class="fn">LOI.NORMALE</span>(<span class="num">-7%</span>; <span class="ref">F3</span>; <span class="ref">F5</span>; <span class="num">VRAI</span>)
+<span style="color:#64748b">// -7% = seuil | F3 = µ | F5 = σ | VRAI = CDF</span></div>
+</div>
+<div class="excel-block">
+<div class="excel-label">Excel — Proba historique (NB.SI)</div>
+<div class="excel-code">=<span class="fn">NB.SI</span>(<span class="ref">C3:C384</span>,<span class="str">"&lt;-7%"</span>)/<span class="fn">NB</span>(<span class="ref">C3:C384</span>)</div>
+</div>
+<div class="note">4 arguments LOI.NORMALE : (x, µ, σ, VRAI=CDF / FAUX=densité)</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════════════════════════════════
+     EX2 — PORTEFEUILLES : POIDS & RENDEMENT
+══════════════════════════════════════════════════════ -->
+<div class="section" id="ex2">
+<div class="section-header">
+<h2>Exercice 2 — Stratégies de Portefeuille</h2>
+<span class="badge">Equal Delta · Equal Weight · Rendement</span>
+</div>
+<div class="card-grid">
+<div class="card">
+<div class="card-head"><h3>Poids du Portefeuille (Equal Delta)</h3><span class="card-tag">Ex2 — Poids</span></div>
+<div class="card-body">
+<p>Le poids d'un actif = sa valeur × nombre de titres / valeur totale du portefeuille.</p>
+<div class="formula-block">
+<div class="formula-label">Poids Equal Delta</div>
+          $$w_i = \frac{\delta_i \cdot P_i}{\sum_j \delta_j \cdot P_j}$$
+          <p style="margin-top:8px; font-size:0.8rem; color:var(--text3)">$\delta_i$ = nombre de titres (delta), $P_i$ = prix de l'actif $i$</p>
+</div>
+<div class="excel-block">
+<div class="excel-label">Excel — Poids actif A (Equal Delta)</div>
+<div class="excel-code">=<span class="ref">F3</span>*<span class="ref">B3</span>/<span class="fn">SOMMEPROD</span>($<span class="ref">B3</span>:$<span class="ref">D3</span>;$<span class="ref">F3</span>:$<span class="ref">H3</span>)
+<span style="color:#64748b">// F3=delta A, B3=prix A
+// SOMMEPROD(prix, delta) = valeur totale</span></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Valeur du Portefeuille (Equal Delta)</h3><span class="card-tag">SOMMEPROD</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Valeur portefeuille</div>
+          $$V_t = \sum_i \delta_i \cdot P_{i,t}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Valeur portefeuille Equal Delta</div>
+<div class="excel-code">=<span class="fn">SOMMEPROD</span>(<span class="ref">F3:H3</span>,<span class="ref">B3:D3</span>)
+<span style="color:#64748b">// SOMMEPROD(deltas, prix) = somme(delta*prix)</span></div>
+</div>
+<div class="note-blue">SOMMEPROD multiplie terme à terme puis somme : parfait pour produits scalaires.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Rendement du Portefeuille</h3><span class="card-tag">SOMMEPROD · Poids × Rendements</span></div>
+<div class="card-body">
+<p>Le rendement du portefeuille est la somme pondérée des rendements individuels.</p>
+<div class="formula-block">
+<div class="formula-label">Rendement portefeuille</div>
+          $$r_P^t = \sum_i w_{i,t-1} \cdot r_{i,t} = \mathbf{w}_{t-1}^\top \mathbf{r}_t$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Rendement Equal Delta (t=4)</div>
+<div class="excel-code">=<span class="fn">SOMMEPROD</span>(<span class="ref">I3:K3</span>,<span class="ref">L4:N4</span>)
+<span style="color:#64748b">// Poids période t-1 × Rendements période t
+// I3:K3 = poids (t-1), L4:N4 = rendements (t)</span></div>
+</div>
+<div class="excel-block">
+<div class="excel-label">Excel — Rendements individuels</div>
+<div class="excel-code">=<span class="ref">B4</span>/<span class="ref">B3</span>-<span class="num">1</span> <span style="color:#64748b">// Rendement actif A</span>
+=<span class="ref">C4</span>/<span class="ref">C3</span>-<span class="num">1</span> <span style="color:#64748b">// Rendement actif B</span></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Equal Weight — Poids Constant 1/N</h3><span class="card-tag">Rebalancement</span></div>
+<div class="card-body">
+<p>Stratégie Equal Weight : chaque actif reçoit $1/N$ du capital total à chaque période.</p>
+<div class="formula-block">
+<div class="formula-label">Equal Weight</div>
+          $$w_i = \frac{1}{N} \quad \forall i \qquad \delta_{i,t} = \frac{V_{t} \cdot w_i}{P_{i,t}}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Poids Equal Weight (fixe)</div>
+<div class="excel-code">=<span class="num">1</span>/<span class="num">3</span> <span style="color:#64748b">// Pour 3 actifs</span>
+<span style="color:#64748b">// Delta nécessaire (titres à détenir) :</span>
+=$<span class="ref">AB4</span>*<span class="ref">U4</span>/<span class="ref">B4</span>
+<span style="color:#64748b">// Valeur portef. × poids / prix = nb titres</span></div>
+</div>
+<div class="excel-block">
+<div class="excel-label">Excel — Valeur Equal Weight (avec rebalancement)</div>
+<div class="excel-code">=<span class="fn">SOMMEPROD</span>(<span class="ref">U3:W3</span>,<span class="ref">X4:Z4</span>)  <span style="color:#64748b">// Rdt portef.</span>
+=<span class="ref">AB3</span>*(<span class="num">1</span>+<span class="ref">AA4</span>)             <span style="color:#64748b">// Valeur t = Valeur(t-1)×(1+rdt)</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════════════════════════════════
+     EX3 — COVARIANCES & VOLATILITÉ
+══════════════════════════════════════════════════════ -->
+<div class="section" id="ex3">
+<div class="section-header">
+<h2>Exercice 3 — Covariances &amp; Volatilité</h2>
+<span class="badge">COVARIANCE.STANDARD · ECARTYPE · VAR.S · Annualisation × 365</span>
+</div>
+<div class="card-grid">
+<div class="card">
+<div class="card-head"><h3>Covariance entre deux actifs</h3><span class="card-tag">Slide 27–28</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Covariance empirique non biaisée</div>
+          $$\widehat{\text{Cov}}(r_A, r_B) = \frac{1}{T-1}\sum_{t=1}^{T}(r_{A,t}-\bar{r}_A)(r_{B,t}-\bar{r}_B)$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Covariance annualisée (données journalières)</div>
+<div class="excel-code">=<span class="fn">COVARIANCE.STANDARD</span>(<span class="ref">F3:F732</span>; <span class="ref">G3:G732</span>) * <span class="num">365</span>
+<span style="color:#64748b">// COVARIANCE.STANDARD = cov non biaisée (÷ T-1)
+// × 365 pour annualiser données journalières</span></div>
+</div>
+<div class="note">⚠️ Dans Excel 2010+, utiliser <code>COVARIANCE.STANDARD</code> (non biaisée) et non <code>COVARIANCE.P</code> (biaisée ÷T).</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Variance &amp; Écart-Type Annualisé</h3><span class="card-tag">Slide 29</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Variance annualisée</div>
+          $$\hat{\sigma}^2_{\text{ann}} = T_{\text{an}} \times \hat{\sigma}^2 \qquad \hat{\sigma}_{\text{ann}} = \sqrt{T_{\text{an}}} \times \hat{\sigma}$$
+          <p style="margin-top:6px; font-size:0.78rem; color:var(--text3)">$T_\text{an}$ = 365 (journalier), 12 (mensuel)</p>
+</div>
+<div class="excel-block">
+<div class="excel-label">Excel — Variance annualisée (3 façons équivalentes)</div>
+<div class="excel-code"><span style="color:#64748b">// Méthode 1 : COVARIANCE.STANDARD sur actif avec lui-même</span>
+=<span class="fn">COVARIANCE.STANDARD</span>(<span class="ref">F3:F732</span>; <span class="ref">F3:F732</span>)*<span class="num">365</span>
+<span style="color:#64748b">// Méthode 2 : ECARTYPE²</span>
+=<span class="fn">ECARTYPE</span>(<span class="ref">F3:F732</span>)^<span class="num">2</span>*<span class="num">365</span>
+<span style="color:#64748b">// Méthode 3 : VAR.S directement</span>
+=<span class="fn">VAR.S</span>(<span class="ref">F3:F732</span>)*<span class="num">365</span></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Matrice de Covariance</h3><span class="card-tag">Slide 28</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Matrice $\Sigma$ (3 actifs)</div>
+          $$\Sigma = \begin{pmatrix} \sigma_A^2 &amp; \sigma_{AB} &amp; \sigma_{AC} \\ \sigma_{AB} &amp; \sigma_B^2 &amp; \sigma_{BC} \\ \sigma_{AC} &amp; \sigma_{BC} &amp; \sigma_C^2 \end{pmatrix}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Covariance croisée (A,B)</div>
+<div class="excel-code">=<span class="fn">COVARIANCE.STANDARD</span>(<span class="ref">F3:F732</span>;<span class="ref">G3:G732</span>)*<span class="num">365</span>
+<span style="color:#64748b">// Covariance (A,C)</span>
+=<span class="fn">COVARIANCE.STANDARD</span>(<span class="ref">F3:F732</span>;<span class="ref">H3:H732</span>)*<span class="num">365</span>
+<span style="color:#64748b">// Covariance (B,C)</span>
+=<span class="fn">COVARIANCE.STANDARD</span>(<span class="ref">G3:G732</span>;<span class="ref">H3:H732</span>)*<span class="num">365</span></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Volatilité du Portefeuille</h3><span class="card-tag">Slide 29–30</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Variance portefeuille (forme vectorielle)</div>
+          $$\sigma_P^2 = \mathbf{w}^\top \Sigma \mathbf{w} = \sum_i \sum_j w_i w_j \sigma_{ij}$$
+        </div>
+<div class="formula-block">
+<div class="formula-label">Forme matricielle (2 actifs)</div>
+          $$\sigma_P^2 = w_A^2\sigma_A^2 + w_B^2\sigma_B^2 + 2w_Aw_B\sigma_{AB}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Vol portefeuille (matricielle — Ctrl+Shift+Entrée)</div>
+<div class="excel-code">{=<span class="fn">RACINE</span>(<span class="fn">PRODUITMAT</span>(<span class="fn">PRODUITMAT</span>(<span class="fn">TRANSPOSE</span>(<span class="ref">B13:B16</span>),<span class="ref">E8:H11</span>),<span class="ref">B13:B16</span>))}
+<span style="color:#64748b">// TRANSPOSE(w) × Σ × w  ← formule matricielle</span></div>
+</div>
+<div class="note">⚠️ Ctrl+Shift+Entrée pour valider une formule matricielle dans Excel &lt;365</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Rendement Annualisé (méthode composée)</h3><span class="card-tag">Ex3</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Rendement annualisé avec données bi-quotidiennes</div>
+          $$\mu_{\text{ann}} = \left(\frac{P_T}{P_0}\right)^{1/\sqrt{T}} - 1$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Rendement annualisé actif A (données journalières)</div>
+<div class="excel-code">=(<span class="ref">B732</span>/<span class="ref">B2</span>)^(<span class="num">1</span>/<span class="num">2</span>)-<span class="num">1</span>
+<span style="color:#64748b">// ici ^(1/2) = racine carrée car fréquence bi-annuelle
+// Ajuster l'exposant selon la fréquence</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════════════════════════════════
+     EX4 — OPTIMISATION
+══════════════════════════════════════════════════════ -->
+<div class="section" id="ex4">
+<div class="section-header">
+<h2>Exercice 4 — Optimisation de Portefeuille</h2>
+<span class="badge">Markowitz · Tobin · Sharpe · Solveur</span>
+</div>
+<div class="card-grid">
+<div class="card">
+<div class="card-head"><h3>Matrice de Covariance via Corrélation</h3><span class="card-tag">Slide 27</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Covariance depuis corrélation</div>
+          $$\sigma_{ij} = \rho_{ij} \cdot \sigma_i \cdot \sigma_j$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Matrice Cov depuis matrice Corr (Ex4)</div>
+<div class="excel-code"><span style="color:#64748b">// Cov(A,A) = Corr(A,A) × σ_A × σ_A = σ_A²</span>
+=<span class="ref">E2</span>*<span class="ref">C2</span>*<span class="ref">C2</span>
+<span style="color:#64748b">// Cov(A,B) = Corr(A,B) × σ_A × σ_B</span>
+=<span class="ref">F2</span>*<span class="fn">DECALER</span>($<span class="ref">C</span>$1;<span class="fn">LIGNE</span>($<span class="ref">D8</span>)-<span class="num">7</span>;<span class="num">0</span>)*<span class="fn">DECALER</span>($<span class="ref">C</span>$1;<span class="fn">COLONNE</span>(<span class="ref">F</span>$7)-<span class="num">4</span>;<span class="num">0</span>)</div>
+</div>
+<div class="note">DECALER récupère dynamiquement le σ correspondant à la ligne/colonne de la matrice.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Ratio de Sharpe</h3><span class="card-tag">Slide 39–41</span></div>
+<div class="card-body">
+<p>Mesure le rendement excédentaire par unité de risque.</p>
+<div class="formula-block">
+<div class="formula-label">Sharpe Ratio</div>
+          $$\text{SR} = \frac{\mu_P - r_f}{\sigma_P}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Sharpe du portefeuille courant</div>
+<div class="excel-code">=(<span class="ref">F13</span>-<span class="ref">B7</span>)/<span class="ref">F14</span>
+<span style="color:#64748b">// F13 = rendement portef., B7 = taux sans risque
+// F14 = écart-type portef.</span></div>
+</div>
+<div class="note-blue">Le <strong>solveur</strong> maximise la cellule Sharpe en faisant varier les poids (B13:B16), sans contrainte sur la somme (présence actif sans risque = Tobin).</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Rendement du Portefeuille (avec actif sans risque)</h3><span class="card-tag">Slide 38</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Rendement avec emprunt / prêt au taux sans risque</div>
+          $$\mu_P = \sum_i w_i \mu_i + \left(1 - \sum_i w_i\right) r_f$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Rendement portefeuille (Ex4)</div>
+<div class="excel-code">=<span class="fn">SOMMEPROD</span>(<span class="ref">B13:B16</span>,<span class="ref">B2:B5</span>)+(<span class="num">1</span>-<span class="fn">SOMME</span>(<span class="ref">B13:B16</span>))*<span class="ref">B7</span>
+<span style="color:#64748b">// B13:B16 = poids actifs risqués
+// B2:B5 = espérances de rendement actifs
+// (1 - somme poids) × rf = part en actif sans risque</span></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Frontière de Tobin (Capital Market Line)</h3><span class="card-tag">Slide 40–42</span></div>
+<div class="card-body">
+<p>La CML relie l'actif sans risque au portefeuille tangent.</p>
+<div class="formula-block">
+<div class="formula-label">Capital Market Line (CML)</div>
+          $$\mu_P = r_f + \frac{\mu_T - r_f}{\sigma_T} \cdot \sigma_P = r_f + \text{SR}^* \cdot \sigma_P$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Droite de Tobin (paramétrique)</div>
+<div class="excel-code"><span style="color:#64748b">// σ_P (colonne M) varie de 0% à σ_max</span>
+<span class="ref">M3</span> = 0    <span style="color:#64748b">// σ = 0</span>
+<span class="ref">M4</span> = =<span class="ref">M3</span>+<span class="num">1%</span> <span style="color:#64748b">// incréments de 1%</span>
+<span style="color:#64748b">// Rendement attendu sur la CML</span>
+=<span class="ref">N3</span>+<span class="ref">M4</span>*<span class="ref">P3</span>
+<span style="color:#64748b">// N3 = rf (Tobin part de rf), P3 = Sharpe optimal</span></div>
+</div>
+<div class="note">N3 = B7 (taux sans risque). P3 = Sharpe du portefeuille tangent (via Solveur).</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Variance Portefeuille — Formule Matricielle</h3><span class="card-tag">PRODUITMAT · TRANSPOSE</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Calcul vectoriel (indispensable à l'exam)</div>
+          $$\sigma_P = \sqrt{\mathbf{w}^\top \Sigma \mathbf{w}}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Volatile portef. (Ctrl+Shift+Entrée)</div>
+<div class="excel-code"><span style="color:#64748b">// Version affichée en commentaire dans Ex4 :</span>
+=<span class="fn">RACINE</span>(<span class="fn">PRODUITMAT</span>(<span class="fn">PRODUITMAT</span>(<span class="fn">TRANSPOSE</span>(<span class="ref">B13:B16</span>);<span class="ref">E8:H11</span>);<span class="ref">B13:B16</span>))
+<span style="color:#64748b">// Formule générale :</span>
+{=<span class="fn">RACINE</span>(<span class="fn">PRODUITMAT</span>(<span class="fn">PRODUITMAT</span>(<span class="fn">TRANSPOSE</span>(<span class="ref">w</span>);<span class="ref">Σ</span>);<span class="ref">w</span>))}
+<span style="color:#64748b">// B13:B16 = vecteur poids w (colonne)
+// E8:H11 = matrice de covariance Σ</span></div>
+</div>
+<div class="note">Pour Excel &lt; 365 : sélectionner la cellule, taper la formule, valider avec <strong>Ctrl+Shift+Entrée</strong>.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Portefeuille Tangent (Markowitz)</h3><span class="card-tag">Slide 35–36</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Problème de maximisation</div>
+          $$\max_{\mathbf{w}} \; \text{SR}(\mathbf{w}) = \frac{\mathbf{w}^\top\boldsymbol{\mu} - r_f}{\sqrt{\mathbf{w}^\top\Sigma\mathbf{w}}}$$
+          $$\text{s.c. } \mathbf{1}^\top\mathbf{w} = 1 \text{ (Markowitz)} \quad \text{ou libre (Tobin)}$$
+        </div>
+<div class="note-blue"><strong>Solveur :</strong> Cellule cible = Sharpe | Variables = poids | Tobin : cellule cible = Sharpe, variables = poids, sans contrainte de somme si l’actif sans risque absorbe le résidu. Markowitz : objectif et contraintes selon le tableau à compléter.</div>
+<div class="annex">
+<div class="annex-title">Notations utilisées</div>
+<table class="ref-table" style="margin:0">
+<tr><th>Notation</th><th>Définition</th><th>Dans Excel</th></tr>
+<tr><td>$\mu$</td><td>Vecteur des rendements espérés des actifs risqués</td><td>Une plage verticale/horizontale, ex. <code>B2:B5</code></td></tr>
+<tr><td>$\Sigma$</td><td>Matrice de covariance des rendements</td><td>Une matrice carrée, ex. <code>E8:H11</code></td></tr>
+<tr><td>$w$</td><td>Vecteur des poids du portefeuille</td><td>Les cellules variables du Solveur, ex. <code>B13:B16</code></td></tr>
+<tr><td>$r_f$</td><td>Taux sans risque</td><td>Une cellule, ex. <code>B7</code></td></tr>
+<tr><td>$\sigma_P$</td><td>Volatilité du portefeuille</td><td><code>{=RACINE(PRODUITMAT(PRODUITMAT(TRANSPOSE(w);Σ);w))}</code></td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card-full">
+<div class="card-head"><h3>Tableur à préparer — Solveur, Tobin, Markowitz et poids optimaux</h3></div>
+<div class="card-body">
+<p>Cette zone reprend exactement la logique des fenêtres Solveur : une partie pour trouver le Sharpe/Tobin, puis une partie pour remplir la frontière de Markowitz ligne par ligne.</p>
+<table class="ref-table">
+<tr><th>Zone du tableur</th><th>Cellule / plage type</th><th>Contenu à mettre</th><th>Formule générale</th></tr>
+<tr><td>Poids des actifs risqués</td><td><code>B13:B16</code></td><td>Valeurs initiales, par exemple 25% chacun. Ce sont les <strong>cellules variables</strong> du Solveur.</td><td><code>w</code></td></tr>
+<tr><td>Somme des poids</td><td><code>B17</code></td><td>Contrôle que les poids font 100%.</td><td><code>=SOMME(w)</code></td></tr>
+<tr><td>Rendement portefeuille risqué</td><td><code>F13</code></td><td>Rendement du portefeuille composé uniquement des actifs risqués.</td><td><code>=SOMMEPROD(w;mu)</code></td></tr>
+<tr><td>Volatilité portefeuille</td><td><code>F14</code></td><td>Risque du portefeuille.</td><td><code>{=RACINE(PRODUITMAT(PRODUITMAT(TRANSPOSE(w);Σ);w))}</code></td></tr>
+<tr><td>Sharpe</td><td><code>F16</code></td><td>Ratio de Sharpe à maximiser pour trouver le portefeuille tangent.</td><td><code>=(mu_portefeuille-rf)/vol_portefeuille</code></td></tr>
+<tr><td>Frontière Markowitz — écart-type cible</td><td><code>J3:J21</code></td><td>Les volatilités imposées : 2%, 3%, ..., 20%.</td><td>Entrées manuelles</td></tr>
+<tr><td>Frontière Markowitz — rendement obtenu</td><td><code>K3:K21</code></td><td>Après chaque Solveur Markowitz, copier/coller la valeur de <code>F13</code>.</td><td><code>=F13</code> si tu laisses lié, ou collage valeur pour figer le résultat</td></tr>
+<tr><td>Poids optimaux Markowitz</td><td><code>L3:O21</code></td><td>Après chaque ligne Markowitz, copier/coller les poids optimaux <code>B13:B16</code>.</td><td><code>L3:O3 = TRANSPOSE(B13:B16)</code> ou collage valeur</td></tr>
+</table>
+
+<div class="annex">
+<div class="annex-title">Solveur — Tobin / portefeuille tangent / Sharpe maximal</div>
+<table class="ref-table" style="margin:0">
+<tr><th>Champ Solveur</th><th>À mettre</th><th>Pourquoi</th></tr>
+<tr><td>Objectif à définir</td><td><code>$F$16</code></td><td>Cellule du Sharpe</td></tr>
+<tr><td>Choix</td><td><strong>Max</strong></td><td>On cherche le Sharpe maximal</td></tr>
+<tr><td>Cellules variables</td><td><code>$B$13:$B$16</code></td><td>Le Solveur modifie les poids</td></tr>
+<tr><td>Contraintes</td><td><code>$B$13:$B$16 &gt;= 0</code><br/><code>$B$17 = 1</code> si le corrigé impose un portefeuille tangent normalisé</td><td>Long only ; la contrainte <code>SOMME(w)=1</code> dépend de la convention du fichier/corrigé</td></tr>
+<tr><td>Méthode</td><td><strong>GRG non linéaire</strong></td><td>Sharpe et volatilité sont non linéaires</td></tr>
+<tr><td>À récupérer</td><td><code>F16</code> pour le Sharpe optimal et <code>B13:B16</code> pour les poids optimaux</td><td>Ce sont les résultats du portefeuille tangent</td></tr>
+</table>
+</div>
+
+<div class="annex">
+<div class="annex-title">Solveur — Markowitz avec ton tableau J:K</div>
+<table class="ref-table" style="margin:0">
+<tr><th>Champ Solveur</th><th>À mettre</th><th>Exemple ligne 3</th></tr>
+<tr><td>Objectif à définir</td><td><code>$F$13</code></td><td>Rendement du portefeuille</td></tr>
+<tr><td>Choix</td><td><strong>Max</strong></td><td>On maximise le rendement pour une volatilité cible</td></tr>
+<tr><td>Cellules variables</td><td><code>$B$13:$B$16</code></td><td>Poids des actifs</td></tr>
+<tr><td>Contraintes</td><td><code>$B$17 = 1</code><br/><code>$F$14 = $J3</code><br/><code>$B$13:$B$16 &gt;= 0</code></td><td>Somme des poids = 100%, volatilité égale à la cible de la ligne, poids positifs</td></tr>
+<tr><td>Méthode</td><td><strong>GRG non linéaire</strong></td><td>À garder comme dans tes captures</td></tr>
+<tr><td>Résultat à copier</td><td><code>K3 = F13</code><br/><code>L3:O3 = B13:B16</code></td><td>Tu obtiens le rendement maximal et les poids optimaux pour <code>J3</code></td></tr>
+</table>
+</div>
+
+<div class="note-blue"><strong>Procédure pratique :</strong> pour Markowitz, fais la ligne <code>J3</code>, clique <strong>Résoudre</strong>, copie <code>F13</code> en <code>K3</code> et les poids <code>B13:B16</code> en <code>L3:O3</code>. Ensuite remplace la contrainte <code>$F$14=$J3</code> par <code>$F$14=$J4</code>, résous, copie en ligne 4, etc.</div>
+<div class="note">Si ton corrigé utilise <code>$F$14=$J3</code>, alors la colonne J correspond à l’<strong>écart-type cible</strong> et la colonne K au <strong>rendement maximal obtenu</strong>. C’est l’inverse de la méthode où l’on impose un rendement cible et minimise la volatilité.</div>
+</div>
+</div>
+
+</div>
+<!-- ══════════════════════════════════════════════════════
+     EX5 — CAPM
+══════════════════════════════════════════════════════ -->
+<div class="section" id="ex5">
+<div class="section-header">
+<h2>Exercice 5 — CAPM &amp; Bêta</h2>
+<span class="badge">CAC40 · COVARIANCE.STANDARD · PENTE · Régression</span>
+</div>
+<div class="card-grid">
+<div class="card">
+<div class="card-head"><h3>Modèle CAPM</h3><span class="card-tag">Slide 48</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Security Market Line (SML)</div>
+          $$\mathbb{E}[r_i] = r_f + \beta_i \cdot (\mathbb{E}[r_M] - r_f)$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Rendement attendu CAPM</div>
+<div class="excel-code">=<span class="ref">H1</span>*<span class="ref">H6</span>+<span class="ref">H2</span>
+<span style="color:#64748b">// H1 = E[rM] = Market Risk Premium (rendement attendu marché)
+// H6 = Beta via formule
+// H2 = rf (taux sans risque)
+// = (E[rM] - rf)*β + rf = rf + (E[rM])*β ← attention à la notation !
+// ici : H1 = rendement attendu marché (pas la prime), H2 = rf
+// → rendement = rf + β*(E[rM] - rf)</span></div>
+</div>
+<div class="note">Dans Ex5 : H8 = H1×H6 + H2, avec H1 = E[rM]=5%, H2=rf=0.5%, H6=β. Bien vérifier si H1 est E[rM] ou la prime de marché.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Bêta — Définition</h3><span class="card-tag">Slide 48–49</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Bêta de l'actif $i$</div>
+          $$\beta_i = \frac{\text{Cov}(r_i, r_M)}{\text{Var}(r_M)} = \frac{\sigma_{iM}}{\sigma_M^2}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Beta via Formule</div>
+<div class="excel-code">=<span class="fn">COVARIANCE.STANDARD</span>(<span class="ref">D3:D3125</span>;<span class="ref">E3:E3125</span>)/(<span class="fn">ECARTYPE</span>(<span class="ref">D3:D3125</span>)^<span class="num">2</span>)
+
+{=<span class="fn">PENTE</span>(<span class="ref">E3:E3125</span>;<span class="ref">D3:D3125</span>)}
+<span style="color:#64748b">// D = rendements marché (CAC), E = rendements actif
+// Les deux formules donnent le bêta : Cov(actif,marché)/Var(marché) = pente de la régression</span></div>
+</div>
+<div class="excel-block">
+<div class="excel-label">Excel — Régression complète (DROITEREG)</div>
+<div class="excel-code">{=<span class="fn">DROITEREG</span>(<span class="ref">E3:E3125</span>;<span class="ref">D3:D3125</span>;<span class="num">VRAI</span>;<span class="num">VRAI</span>)}
+<span style="color:#64748b">// y = rendements actif, x = rendements marché
+// La première valeur renvoyée par DROITEREG est la pente β ; la deuxième est l'alpha</span></div>
+</div>
+<div class="note-blue">PENTE donne directement β. DROITEREG renvoie une table de régression : β, α et statistiques associées.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Covariance &amp; Variance Annualisées</h3><span class="card-tag">× 365</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Annualisation (données journalières)</div>
+          $$\widehat{\text{Cov}}_{\text{ann}} = 365 \cdot \widehat{\text{Cov}}_{\text{daily}} \qquad \hat{\sigma}^2_{M,\text{ann}} = 365 \cdot \hat{\sigma}^2_{M,\text{daily}}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Covariance annualisée actif/marché</div>
+<div class="excel-code">=<span class="fn">COVARIANCE.STANDARD</span>(<span class="ref">D3:D3125</span>;<span class="ref">E3:E3125</span>) * <span class="num">365</span></div>
+</div>
+<div class="excel-block">
+<div class="excel-label">Excel — Variance marché annualisée</div>
+<div class="excel-code">=(<span class="fn">ECARTYPE</span>(<span class="ref">D3:D3125</span>)^<span class="num">2</span>)*<span class="num">365</span></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Régression Linéaire Simple</h3><span class="card-tag">Slide 52–54</span></div>
+<div class="card-body">
+<p>Le CAPM implique un modèle de régression : $r_i = \alpha + \beta \cdot r_M + \epsilon$</p>
+<div class="formula-block">
+<div class="formula-label">Modèle de régression</div>
+          $$r_{i,t} = \alpha_i + \beta_i r_{M,t} + \varepsilon_{i,t} \qquad \mathbb{E}[\varepsilon] = 0$$
+          $$\hat{\beta}_i = \frac{\widehat{\text{Cov}}(r_i, r_M)}{\widehat{\text{Var}}(r_M)}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Droite de régression</div>
+<div class="excel-code"><span style="color:#64748b">// β (pente)</span>
+=<span class="fn">PENTE</span>(<span class="ref">E3:E3125</span>;<span class="ref">D3:D3125</span>)
+
+<span style="color:#64748b">// α (ordonnée à l'origine = alpha de Jensen)</span>
+=<span class="fn">ORDONNEE.ORIGINE</span>(<span class="ref">E3:E3125</span>;<span class="ref">D3:D3125</span>)
+
+<span style="color:#64748b">// R² (qualité de la régression)</span>
+=<span class="fn">COEFFICIENT.DETERMINATION</span>(<span class="ref">E3:E3125</span>;<span class="ref">D3:D3125</span>)</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════════════════════════════════
+     EX6 — FACTEURS
+══════════════════════════════════════════════════════ -->
+<div class="section" id="ex6">
+<div class="section-header">
+<h2>Exercice 6 — Portefeuilles Factoriels</h2>
+<span class="badge">Smart Beta · CENTILE · SI · SOMME.SI · SOMMEPROD</span>
+</div>
+<div class="card-grid">
+<div class="card">
+<div class="card-head"><h3>Classification Top/Bottom 20%</h3><span class="card-tag">CENTILE · SI</span></div>
+<div class="card-body">
+<p>On achète les 20% meilleurs (indicateur élevé) et on vend les 20% pires.</p>
+<div class="formula-block">
+<div class="formula-label">Signal factoriel</div>
+          $$s_i = \begin{cases} +1 &amp; \text{si } f_i &gt; P_{80} \\ -1 &amp; \text{si } f_i &lt; P_{20} \\ 0 &amp; \text{sinon} \end{cases}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Signal factoriel (top 20% = long, bottom 20% = short)</div>
+<div class="excel-code">=<span class="fn">SI</span>(<span class="ref">M3</span>&gt;<span class="fn">CENTILE</span>($<span class="ref">M3</span>:$<span class="ref">V3</span>;<span class="num">0,8</span>),<span class="num">1</span>,
+   <span class="fn">SI</span>(<span class="ref">M3</span>&lt;<span class="fn">CENTILE</span>($<span class="ref">M3</span>:$<span class="ref">V3</span>;<span class="num">0,2</span>),-<span class="num">1</span>,<span class="num">0</span>))
+<span style="color:#64748b">// M3 = valeur de l'indicateur pour l'actif 1
+// $M3:$V3 = tous les indicateurs sur la ligne (10 actifs)
+// 0,8 = 80e percentile, 0,2 = 20e percentile</span></div>
+</div>
+<div class="note">Fixer le $ sur les colonnes ($M3:$V3) mais pas sur la ligne pour étirer vers le bas.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Poids du Portefeuille Factoriel</h3><span class="card-tag">SOMME.SI · SI</span></div>
+<div class="card-body">
+<p>Chaque actif long (signal=+1) reçoit un poids positif égal, chaque actif short (signal=-1) un poids négatif égal.</p>
+<div class="formula-block">
+<div class="formula-label">Pondération équi-pondérée</div>
+          $$w_i = \begin{cases} +\frac{1}{N_{\text{long}}} &amp; \text{si } s_i = +1 \\ -\frac{1}{N_{\text{short}}} &amp; \text{si } s_i = -1 \\ 0 &amp; \text{sinon} \end{cases}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Poids actif i (Ex6)</div>
+<div class="excel-code">=<span class="fn">SI</span>(<span class="ref">X3</span>=<span class="num">1</span>, <span class="num">1</span>/<span class="fn">SOMME.SI</span>($<span class="ref">X3</span>:$<span class="ref">AG3</span>,<span class="str">"=1"</span>),
+   <span class="fn">SI</span>(<span class="ref">X3</span>=-<span class="num">1</span>, <span class="num">1</span>/<span class="fn">SOMME.SI</span>($<span class="ref">X3</span>:$<span class="ref">AG3</span>,<span class="str">"=-1"</span>), <span class="num">0</span>))
+<span style="color:#64748b">// X3 = signal de l'actif 1 (±1 ou 0)
+// SOMME.SI compte le nombre d'actifs avec signal =1 (ou =-1)
+// 1/N_long ou 1/N_short = pondération égale dans chaque poche</span></div>
+</div>
+<div class="note">SOMME.SI($X3:$AG3,"=1") = nombre d'actifs avec signal +1 sur la ligne (10 actifs au total).</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Valeur du Portefeuille Factoriel</h3><span class="card-tag">SOMMEPROD · Array</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Performance factorielle</div>
+          $$V_t = V_{t-1} \cdot (1 + r_P^t) \qquad r_P^t = \sum_i w_{i,t-1} \cdot r_{i,t}$$
+        </div>
+<div class="excel-block">
+<div class="excel-label">Excel — Valeur facteur (formule matricielle)</div>
+<div class="excel-code"><span style="color:#64748b">// AU4 : valeur du portefeuille factoriel à la date t
+// Formule de type :</span>
+{=<span class="ref">AU3</span>*(<span class="num">1</span>+<span class="fn">SOMMEPROD</span>(<span class="ref">AI3:AR3</span>*(<span class="ref">B4:K4</span>/<span class="ref">B3:K3</span>-<span class="num">1</span>)))}
+<span style="color:#64748b">// AI3:AR3 = poids période t-1
+// B4:K4 / B3:K3 - 1 = rendements actifs période t</span></div>
+</div>
+<div class="excel-block">
+<div class="excel-label">Excel — Date fin de mois (FIN.MOIS)</div>
+<div class="excel-code">=<span class="fn">FIN.MOIS</span>(<span class="ref">A3</span>;<span class="num">1</span>)
+<span style="color:#64748b">// Retourne le dernier jour du mois suivant A3</span></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Fama-French 3 Facteurs</h3><span class="card-tag">Slide 58–59</span></div>
+<div class="card-body">
+<div class="formula-block">
+<div class="formula-label">Modèle Fama-French</div>
+          $$r_i - r_f = \alpha_i + \beta_i^M (r_M - r_f) + \beta_i^{SMB} \cdot \text{SMB} + \beta_i^{HML} \cdot \text{HML} + \varepsilon_i$$
+        </div>
+<div class="annex">
+<div class="annex-title">Facteurs traditionnels</div>
+<table class="ref-table" style="margin:0">
+<tr><th>Facteur</th><th>Long</th><th>Short</th><th>Intuition</th></tr>
+<tr><td>SMB</td><td>Small cap</td><td>Large cap</td><td>Prime taille</td></tr>
+<tr><td>HML</td><td>High P/B</td><td>Low P/B</td><td>Prime value</td></tr>
+<tr><td>MOM</td><td>Winners</td><td>Losers</td><td>Momentum</td></tr>
+<tr><td>QMJ</td><td>Quality</td><td>Junk</td><td>Prime qualité</td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════════════════════════════════
+     VUE D'ENSEMBLE
+══════════════════════════════════════════════════════ -->
+<div class="section" id="all">
+<div class="section-header">
+<h2>Vue d'ensemble — Toutes les Formules</h2>
+<span class="badge">Récapitulatif Exam</span>
+</div>
+<div class="note-blue"><strong>Lecture des formules générales :</strong> les noms comme <code>r_i</code>, <code>r_M</code>, <code>w</code>, <code>mu</code>, <code>sigma</code>, <code>prix</code> remplacent les cellules Excel. En examen, tu sélectionnes simplement la plage correspondante dans ton fichier.</div>
+<div class="card-full">
+<div class="card-head"><h3>Formules Statistiques Fondamentales</h3></div>
+<div class="card-body">
+<table class="ref-table">
+<tr>
+<th>Concept</th>
+<th>Formule mathématique</th>
+<th>Formule Excel</th>
+</tr>
+<tr>
+<td>Rendement simple</td>
+<td>$r_t = P_t / P_{t-1} - 1$</td>
+<td><code>=prix_t/prix_t-1-1</code></td>
+</tr>
+<tr>
+<td>Moyenne arithmétique</td>
+<td>$\hat{\mu} = \frac{1}{T}\sum r_t$</td>
+<td><code>=MOYENNE(plage_rendements)</code></td>
+</tr>
+<tr>
+<td>Rendement composé</td>
+<td>$(P_T/P_0)^{1/T} - 1$</td>
+<td><code>=(prix_final/prix_initial)^(1/NB(plage_prix))-1</code></td>
+</tr>
+<tr>
+<td>Écart-type (non biaisé)</td>
+<td>$\hat{\sigma} = \sqrt{\frac{1}{T-1}\sum(r_t-\bar{r})^2}$</td>
+<td><code>=ECARTYPE(plage_rendements)</code></td>
+</tr>
+<tr>
+<td>Variance (non biaisée)</td>
+<td>$\hat{\sigma}^2 = \frac{1}{T-1}\sum(r_t-\bar{r})^2$</td>
+<td><code>=VAR.S(plage_rendements)</code></td>
+</tr>
+<tr>
+<td>Annualisation µ (mensuel→ann.)</td>
+<td>$\mu_\text{ann} = 12 \times \mu_\text{mens}$</td>
+<td><code>=12*mu_mensuelle</code></td>
+</tr>
+<tr>
+<td>Annualisation σ (mensuel→ann.)</td>
+<td>$\sigma_\text{ann} = \sqrt{12} \times \sigma_\text{mens}$</td>
+<td><code>=RACINE(12)*sigma_mensuelle</code></td>
+</tr>
+<tr>
+<td>Annualisation σ (journalier→ann.)</td>
+<td>$\sigma_\text{ann} = \sqrt{365} \times \sigma_\text{daily}$</td>
+<td><code>=ECARTYPE(plage_rendements_journaliers)*RACINE(365)</code></td>
+</tr>
+<tr>
+<td>Proba. loi normale</td>
+<td>$P(r \leq x) = \Phi\!\left(\frac{x-\mu}{\sigma}\right)$</td>
+<td><code>=LOI.NORMALE(seuil;mu;sigma;VRAI)</code></td>
+</tr>
+<tr>
+<td>Proba. historique</td>
+<td>$\hat{P} = \frac{\#\{r_t &lt; x\}}{T}$</td>
+<td><code>=NB.SI(plage_rendements;"&lt;seuil")/NB(plage_rendements)</code></td>
+</tr>
+</table>
+</div>
+</div>
+<div class="card-full">
+<div class="card-head"><h3>Formules Portefeuille</h3></div>
+<div class="card-body">
+<table class="ref-table">
+<tr><th>Concept</th><th>Formule</th><th>Excel</th></tr>
+<tr>
+<td>Rendement portefeuille</td>
+<td>$r_P = \mathbf{w}^\top \mathbf{r} = \sum w_i r_i$</td>
+<td><code>=SOMMEPROD(w;r)</code></td>
+</tr>
+<tr>
+<td>Valeur portefeuille (delta)</td>
+<td>$V = \sum \delta_i P_i$</td>
+<td><code>=SOMMEPROD(delta;prix)</code></td>
+</tr>
+<tr>
+<td>Poids (equal delta)</td>
+<td>$w_i = \delta_i P_i / \sum_j \delta_j P_j$</td>
+<td><code>=delta_i*prix_i/SOMMEPROD(delta;prix)</code></td>
+</tr>
+<tr>
+<td>Equal weight</td>
+<tr>
+<td>Delta (Equal Weight)</td>
+<td>$\delta_i = \frac{V \cdot w_i}{P_i} = \frac{V}{N \cdot P_i}$</td>
+<td><code>=Valeur_portefeuille*(1/N)/Prix_i</code></td>
+</tr>
+
+<td>$w_i = 1/N$</td>
+<td><code>=1/N</code></td>
+</tr>
+<tr>
+<td>Covariance (non biaisée, ann.)</td>
+<td>$\widehat{\text{Cov}}_{ij} \cdot T_\text{an}$</td>
+<td><code>=COVARIANCE.STANDARD(r_i;r_j)*T_an</code></td>
+</tr>
+<tr>
+<td>Volatilité portef. (matricielle)</td>
+<td>$\sigma_P = \sqrt{\mathbf{w}^\top\Sigma\mathbf{w}}$</td>
+<td><code>{=RACINE(PRODUITMAT(PRODUITMAT(TRANSPOSE(w);Σ);w))}</code></td>
+</tr>
+<tr>
+<td>Cov depuis corr</td>
+<td>$\sigma_{ij} = \rho_{ij}\sigma_i\sigma_j$</td>
+<td><code>=rho_ij*sigma_i*sigma_j</code></td>
+</tr>
+<tr>
+<td>Sharpe Ratio</td>
+<td>$\text{SR} = (\mu_P - r_f)/\sigma_P$</td>
+<td><code>=(mu_portefeuille-rf)/sigma_portefeuille</code></td>
+</tr>
+<tr>
+<td>Capital Market Line</td>
+<td>$\mu_P = r_f + \text{SR}^* \cdot \sigma_P$</td>
+<td><code>=rf+Sharpe_optimal*sigma_cible</code></td>
+</tr>
+</table>
+</div>
+</div>
+<div class="card-full">
+<div class="card-head"><h3>CAPM &amp; Facteurs</h3></div>
+<div class="card-body">
+<table class="ref-table">
+<tr><th>Concept</th><th>Formule</th><th>Excel</th></tr>
+<tr>
+<td>CAPM — rendement attendu</td>
+<td>$\mathbb{E}[r_i] = r_f + \beta_i(\mathbb{E}[r_M]-r_f)$</td>
+<td><code>=rf+beta_i*(rendement_marche-rf)</code><br/><code>=rf+beta_i*prime_marche</code></td>
+</tr>
+<tr>
+<td>Bêta (formule)</td>
+<td>$\beta_i = \text{Cov}(r_i,r_M)/\text{Var}(r_M)$</td>
+<td><code>=COVARIANCE.STANDARD(r_M;r_i)/ECARTYPE(r_M)^2</code><br/><code>{=PENTE(r_i;r_M)}</code></td>
+</tr>
+<tr>
+<td>Bêta (régression)</td>
+<td>$\hat{\beta}$ et $\hat{\alpha}$ via régression OLS</td>
+<td><code>{=DROITEREG(r_i;r_M;VRAI;VRAI)}</code></td>
+</tr>
+<tr>
+<td>Alpha de Jensen</td>
+<td>$\alpha_i = \bar{r}_i - r_f - \beta_i(\bar{r}_M - r_f)$</td>
+<td><code>=ORDONNEE.ORIGINE(r_i;r_M)</code></td>
+</tr>
+<tr>
+<td>Signal factoriel top 20%</td>
+<td>$s_i = \mathbf{1}[f_i &gt; P_{80}] - \mathbf{1}[f_i &lt; P_{20}]$</td>
+<td><code>=SI(f_i&gt;CENTILE(plage_facteur;0,8);1;SI(f_i&lt;CENTILE(plage_facteur;0,2);-1;0))</code></td>
+</tr>
+<tr>
+<td>Poids factoriel</td>
+<td>$w_i = s_i / N_{s_i}$</td>
+<td><code>=SI(signal_i=1;1/SOMME.SI(plage_signaux;"=1");SI(signal_i=-1;1/SOMME.SI(plage_signaux;"=-1");0))</code></td>
+</tr>
+<tr>
+<td>Date fin de mois</td>
+<td>—</td>
+<td><code>=FIN.MOIS(date;1)</code></td>
+</tr>
+<tr>
+<td>Valeur portef. (multiplicatif)</td>
+<td>$V_t = V_{t-1}(1 + r_P^t)$</td>
+<td><code>=valeur_precedente*(1+rendement_portefeuille)</code></td>
+</tr>
+</table>
+</div>
+</div>
+
+<div class="card-full">
+<div class="card-head"><h3>Tableur — Notations et formules générales à adapter en examen</h3></div>
+<div class="card-body">
+<p>Les cellules du fichier corrigé sont des exemples. En examen, il faut remplacer les plages par celles de ton tableur.</p>
+<table class="ref-table">
+<tr><th>Objet</th><th>Notation</th><th>Définition</th><th>Formule Excel générale</th></tr>
+<tr><td>Vecteur des rendements</td><td>$\mu$</td><td>Rendements espérés des actifs</td><td><code>=MOYENNE(plage_rendements)</code> pour un actif</td></tr>
+<tr><td>Matrice de covariance</td><td>$\Sigma$</td><td>Covariances entre les rendements des actifs</td><td><code>=COVARIANCE.STANDARD(r_i;r_j)*T_an</code></td></tr>
+<tr><td>Vecteur des poids</td><td>$w$</td><td>Allocations du portefeuille</td><td><code>w</code> = plage de cellules variables du Solveur</td></tr>
+<tr><td>Rendement portefeuille</td><td>$\mu_P=w^\top\mu$</td><td>Somme pondérée des rendements</td><td><code>=SOMMEPROD(w;mu)</code></td></tr>
+<tr><td>Volatilité portefeuille</td><td>$\sigma_P=\sqrt{w^\top\Sigma w}$</td><td>Risque total du portefeuille</td><td><code>{=RACINE(PRODUITMAT(PRODUITMAT(TRANSPOSE(w);Σ);w))}</code></td></tr>
+<tr><td>Sharpe</td><td>$SR=(\mu_P-r_f)/\sigma_P$</td><td>Rendement excédentaire par unité de risque</td><td><code>=(mu_portefeuille-rf)/vol_portefeuille</code></td></tr>
+<tr><td>Tobin / CML</td><td>$\mu=r_f+SR^*\sigma$</td><td>Droite avec actif sans risque</td><td><code>=rf+Sharpe_optimal*sigma_cible</code></td></tr>
+<tr><td>Bêta</td><td>$\beta_i=Cov(r_i,r_M)/Var(r_M)$</td><td>Sensibilité au marché</td><td><code>=COVARIANCE.STANDARD(r_M;r_i)/ECARTYPE(r_M)^2</code><br/><code>{=PENTE(r_i;r_M)}</code></td></tr>
+<tr><td>Régression CAPM</td><td>$r_i=\alpha+\beta r_M+\varepsilon$</td><td>Régression actif sur marché</td><td><code>{=DROITEREG(r_i;r_M;VRAI;VRAI)}</code></td></tr>
+</table>
+<div class="note-blue"><strong>Astuce exam :</strong> lis toujours la consigne : Tobin = maximiser le Sharpe ; Markowitz = optimiser ligne par ligne avec une contrainte de rendement ou de volatilité cible selon le tableau fourni.</div>
+</div>
+</div>
+
+<div class="divider">Points clés exam</div>
+<div class="summary-grid">
+<div class="summary-item">
+<div class="si-label">Annualisation — Données journalières</div>
+<div class="si-val">µ × 365  |  σ × √365  |  Cov × 365</div>
+</div>
+<div class="summary-item">
+<div class="si-label">Annualisation — Données mensuelles</div>
+<div class="si-val">µ × 12  |  σ × √12</div>
+</div>
+<div class="summary-item">
+<div class="si-label">COVARIANCE.STANDARD vs COVARIANCE.P</div>
+<div class="si-val">Toujours COVARIANCE.STANDARD (÷T−1, non biaisée)</div>
+</div>
+<div class="summary-item">
+<div class="si-label">Formule matricielle (PRODUITMAT / PENTE)</div>
+<div class="si-val">Ctrl + Shift + Entrée (accolades { } autour)</div>
+</div>
+<div class="summary-item">
+<div class="si-label">Poids Equal Delta — Valeur t</div>
+<div class="si-val">SOMMEPROD(deltas, prix) → total, puis w = δ·P / total</div>
+</div>
+<div class="summary-item">
+<div class="si-label">Poids Equal Weight — Valeur t</div>
+<div class="si-val">V(t) = V(t-1) × (1 + SOMMEPROD(poids t-1, rendements t))</div>
+</div>
+<div class="summary-item">
+<div class="si-label">Solveur — Markowitz</div>
+<div class="si-val">Avec tableau J:K : Max rendement | Contrainte F14 = volatilité cible | SOMME(w)=1 | Var: poids</div>
+</div>
+<div class="summary-item">
+<div class="si-label">Solveur — Tobin</div>
+<div class="si-val">Max Sharpe | Var: poids | contrainte SOMME(w)=1 seulement si le corrigé normalise le portefeuille tangent</div>
+</div>
+<div class="summary-item">
+<div class="si-label">LOI.NORMALE arguments</div>
+<div class="si-val">(x, µ, σ, VRAI) — VRAI = CDF cumulée</div>
+</div>
+<div class="summary-item">
+<div class="si-label">Beta — Note importante</div>
+<div class="si-val">Cov/Var non annualisé = même β que Cov×365 / Var×365</div>
+</div>
+<div class="summary-item">
+<div class="si-label">CENTILE dans Ex6</div>
+<div class="si-val">Fixer colonne : $M3:$V3 ($ sur lettres seulement)</div>
+</div>
+<div class="summary-item">
+<div class="si-label">SOMME.SI — comptage de signaux</div>
+<div class="si-val">SOMME.SI(plage;"=1") = nombre d'éléments égaux à 1</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
