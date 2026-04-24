@@ -1043,8 +1043,7 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 <tr>
 <td>Rendement portefeuille</td>
 <td>$r_P = \mathbf{w}^\top \mathbf{r} = \sum w_i r_i$</td>
-<td><code>=SOMMEPROD(w;r)</code></td>
-</tr>
+<td><code>=SOMMEPROD(Poids;Rendements)</code><br/><code>=PRODUITMAT(TRANSPOSE(Poids);Rendements)</code></td>
 <tr>
 <td>Valeur portefeuille (delta)</td>
 <td>$V = \sum \delta_i P_i$</td>
@@ -1074,7 +1073,7 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 <tr>
 <td>Volatilité portef. (matricielle)</td>
 <td>$\sigma_P = \sqrt{\mathbf{w}^\top\Sigma\mathbf{w}}$</td>
-<td><code>{=RACINE(PRODUITMAT(PRODUITMAT(TRANSPOSE(w);Σ);w))}</code></td>
+<td><code>{=RACINE(PRODUITMAT(PRODUITMAT(TRANSPOSE(Poids);Covariance);Poids))}</code></td>
 </tr>
 <tr>
 <td>Cov depuis corr</td>
