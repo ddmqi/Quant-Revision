@@ -1071,18 +1071,17 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 </tr>
 <tr>
 <td>Covariance (non biaisée, ann.)</td>
-<td>$\widehat{\text{Cov}}_{ij} \cdot T_\text{an}$</td>
-<td><code>=COVARIANCE.STANDARD(r_i;r_j)*T_an</code></td>
+<td>$\widehat{\text{Cov}}_{ij} \cdot T_\text{année}$</td>
+<td><code>=COVARIANCE.STANDARD(r_i;r_j)*T_année</code></td>
+</tr>
+<td>Covariance de i_j (depuis correlation)</td>
+<td>$\sigma_{ij} = \rho_{ij}\sigma_i\sigma_j$</td>
+<td><code>=Correlation_i * Ecartype_i * Ecartype_j</code></td>
 </tr>
 <tr>
 <td>Volatilité portef. (matricielle)</td>
 <td>$\sigma_P = \sqrt{\mathbf{w}^\top\Sigma\mathbf{w}}$</td>
 <td><code>{=RACINE(PRODUITMAT(PRODUITMAT(TRANSPOSE(Poids);Covariance);Poids))}</code></td>
-</tr>
-<tr>
-<td>Cov depuis corr</td>
-<td>$\sigma_{ij} = \rho_{ij}\sigma_i\sigma_j$</td>
-<td><code>=rho_ij*sigma_i*sigma_j</code></td>
 </tr>
 <tr>
 <td>Sharpe Ratio</td>
