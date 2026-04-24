@@ -742,7 +742,7 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 <tr><td>Somme des poids</td><td><code>B17</code></td><td>Contrôle que les poids font 100%.</td><td><code>=SOMME(w)</code></td></tr>
 <tr><td>Rendement portefeuille risqué</td><td><code>F13</code></td><td>Rendement du portefeuille composé uniquement des actifs risqués.</td><td><code>=SOMMEPROD(w;mu)</code></td></tr>
 <tr><td>Volatilité portefeuille</td><td><code>F14</code></td><td>Risque du portefeuille.</td><td><code>{=RACINE(PRODUITMAT(PRODUITMAT(TRANSPOSE(w);Σ);w))}</code></td></tr>
-<tr><td>Sharpe</td><td><code>F16</code></td><td>Ratio de Sharpe à maximiser pour trouver le portefeuille tangent.</td><td><code>=(mu_portefeuille-rf)/vol_portefeuille</code></td></tr>
+<tr><td>Sharpe</td><td><code>F16</code></td><td>Ratio de Sharpe à maximiser pour trouver le portefeuille tangent.</td><td><code>=(Rendement_portefeuille - Taux_Sans_Risque)/Ecartype_portefeuille</code></td></tr>
 <tr><td>Frontière Markowitz — écart-type cible</td><td><code>J3:J21</code></td><td>Les volatilités imposées : 2%, 3%, ..., 20%.</td><td>Entrées manuelles</td></tr>
 <tr><td>Frontière Markowitz — rendement obtenu</td><td><code>K3:K21</code></td><td>Après chaque Solveur Markowitz, copier/coller la valeur de <code>F13</code>.</td><td><code>=F13</code> si tu laisses lié, ou collage valeur pour figer le résultat</td></tr>
 <tr><td>Poids optimaux Markowitz</td><td><code>L3:O21</code></td><td>Après chaque ligne Markowitz, copier/coller les poids optimaux <code>B13:B16</code>.</td><td><code>L3:O3 = TRANSPOSE(B13:B16)</code> ou collage valeur</td></tr>
@@ -758,6 +758,19 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 <tr><td>Contraintes</td><td><code>$B$13:$B$16 &gt;= 0</code><br/><code>$B$17 = 1</code> si le corrigé impose un portefeuille tangent normalisé</td><td>Long only ; la contrainte <code>SOMME(w)=1</code> dépend de la convention du fichier/corrigé</td></tr>
 <tr><td>Méthode</td><td><strong>GRG non linéaire</strong></td><td>Sharpe et volatilité sont non linéaires</td></tr>
 <tr><td>À récupérer</td><td><code>F16</code> pour le Sharpe optimal et <code>B13:B16</code> pour les poids optimaux</td><td>Ce sont les résultats du portefeuille tangent</td></tr>
+</table>
+</div>
+
+<div class="annex">
+<div class="annex-title">Solveur — Sharpe optimal des poids</div>
+<table class="ref-table" style="margin:0">
+<tr><th>Champ Solveur</th><th>À mettre</th><th>Pourquoi</th></tr>
+<tr><td>Objectif</td><td><code>$F$16</code></td><td>Cellule du Sharpe</td></tr>
+<tr><td>Choix</td><td><strong>Max</strong></td><td>Maximiser le Sharpe</td></tr>
+<tr><td>Variables</td><td><code>$B$13:$B$16</code></td><td>Poids du portefeuille</td></tr>
+<tr><td>Contraintes</td><td><code>$B$13:$B$16 &gt;= 0</code><br/><code>$B$17 = 1</code></td><td>Long only + somme des poids = 1</td></tr>
+<tr><td>Méthode</td><td><strong>GRG non linéaire</strong></td><td>Sharpe non linéaire</td></tr>
+<tr><td>Résultat</td><td><code>$F$16</code>, <code>$B$13:$B$16</code></td><td>Sharpe max + poids optimaux</td></tr>
 </table>
 </div>
 
@@ -1091,7 +1104,7 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 <tr>
 <td>Capital Market Line</td>
 <td>$\mu_P = r_f + \text{SR}^* \cdot \sigma_P$</td>
-<td><code>=rf+Sharpe_optimal*sigma_cible</code></td>
+<td><code>=Taux_Sans_Risque + Sharpe_optimal * Ecartype_i</code></td>
 </tr>
 </table>
 </div>
@@ -1156,7 +1169,7 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 <tr><td>Vecteur des poids</td><td>$w$</td><td>Allocations du portefeuille</td><td><code>w</code> = plage de cellules variables du Solveur</td></tr>
 <tr><td>Rendement portefeuille</td><td>$\mu_P=w^\top\mu$</td><td>Somme pondérée des rendements</td><td><code>=SOMMEPROD(w;mu)</code></td></tr>
 <tr><td>Volatilité portefeuille</td><td>$\sigma_P=\sqrt{w^\top\Sigma w}$</td><td>Risque total du portefeuille</td><td><code>{=RACINE(PRODUITMAT(PRODUITMAT(TRANSPOSE(w);Σ);w))}</code></td></tr>
-<tr><td>Sharpe</td><td>$SR=(\mu_P-r_f)/\sigma_P$</td><td>Rendement excédentaire par unité de risque</td><td><code>=(mu_portefeuille-rf)/vol_portefeuille</code></td></tr>
+<tr><td>Sharpe</td><td>$SR=(\mu_P-r_f)/\sigma_P$</td><td>Rendement excédentaire par unité de risque</td><td><code>=(Rendement_portefeuille - Taux_Sans_Risque)/Ecartype_portefeuille</code></td></tr>
 <tr><td>Tobin / CML</td><td>$\mu=r_f+SR^*\sigma$</td><td>Droite avec actif sans risque</td><td><code>=rf+Sharpe_optimal*sigma_cible</code></td></tr>
 <tr><td>Bêta</td><td>$\beta_i=Cov(r_i,r_M)/Var(r_M)$</td><td>Sensibilité au marché</td><td><code>=COVARIANCE.STANDARD(r_M;r_i)/ECARTYPE(r_M)^2</code><br/><code>{=PENTE(r_i;r_M)}</code></td></tr>
 <tr><td>Régression CAPM</td><td>$r_i=\alpha+\beta r_M+\varepsilon$</td><td>Régression actif sur marché</td><td><code>{=DROITEREG(r_i;r_M;VRAI;VRAI)}</code></td></tr>
