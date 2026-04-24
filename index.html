@@ -1049,6 +1049,10 @@ abbr { text-decoration: underline dotted; cursor: help; color: var(--accent2); }
 <td>$V = \sum \delta_i P_i$</td>
 <td><code>=SOMMEPROD(delta;prix)</code></td>
 </tr>
+<td>Valeur portefeuille (en i sans Delta)</td>
+<td>$V_i = V_{i-1} \cdot (1 + r_i)$</td>
+<td><code>=Valeur_Portefeuille_(i-1) * (1 + Rendement_Portefeuille_i)</code></td>
+</tr>
 <tr>
 <td>Poids (equal delta)</td>
 <td>$w_i = \delta_i P_i / \sum_j \delta_j P_j$</td>
